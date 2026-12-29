@@ -56,7 +56,7 @@ export async function createMusic(req, res) {
 
 
 export async function getAllMusics(req,res){
-  const musics=await musicModel.find().populate("artist");
+  const musics=await musicModel.find().skip(1).limit(3).populate("artist");
 
   return res.status(200).json({
     message:"Musics fetched succesfull",
@@ -65,4 +65,29 @@ export async function getAllMusics(req,res){
 
 
 
+}
+
+export async function getAllAlbums(req,res){
+
+  const albums=await albumModel.find().select("title artist").populate("artist", "username email")
+  
+
+  return res.status(200).json({
+    message:"All album fetch successfull",
+    albums
+  })
+
+
+}
+
+export async function getAlbumsbyId(req,res)
+{
+    const albumId=req.params.albumId;
+
+    const album=await albumModel.findById(albumId).populate("artist","username email")
+
+    return res.status(200).json({
+      message:"all song fetched successfully",
+      album :album,
+    })
 }
