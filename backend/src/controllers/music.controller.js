@@ -1,0 +1,68 @@
+import musicModel from "../models/music.model.js";
+import jwt from "jsonwebtoken";
+import uploadFile from "../services/storage.service.js";
+import albumModel from "../models/album.model.js";
+
+
+export async function createAlbum(req, res) {
+
+  
+    const {title,music}=req.body;
+    const album=await albumModel.create({
+      title,
+      artist:req.user.id,
+      musics:music
+
+    })
+
+    return res.status(201).json({
+      message:"Album created successfully",
+      album:{
+        id:album._id,
+        title:album.title,
+        artist:album.artist,
+        musics:album.musics
+      }
+    })
+
+}
+
+export async function createMusic(req, res) {
+
+
+    const { title } = req.body;
+    const file = req.file;
+    const result = await uploadFile(file.buffer.toString("base64"));
+
+    const music = await musicModel.create({
+      uri: result.url,
+      title,
+      artist: req.user.id,
+    });
+
+    return res.status(201).json({
+      message: "Music created successfull",
+      music: {
+        id: music._id,
+        uri: music.uri,
+        title: music.title,
+        artist: music.artist,
+      },
+    });
+
+
+
+}
+
+
+export async function getAllMusics(req,res){
+  const musics=await musicModel.find().populate("artist");
+
+  return res.status(200).json({
+    message:"Musics fetched succesfull",
+    musics:musics,
+  })
+
+
+
+}
