@@ -37,7 +37,7 @@ export async function authUser(req,res,next) {
   try{
 
     const decoded=jwt.verify(token,process.env.JWT_SECRET);
-    
+
     if(decoded.role !=="user"){
       return res.status(403).json({message:"you dont have access"})
     }
@@ -57,3 +57,4 @@ export async function authUser(req,res,next) {
 
   
 }
+
