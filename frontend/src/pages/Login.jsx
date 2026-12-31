@@ -25,10 +25,13 @@ const Login = () => {
     e.preventDefault();
 
     try {
+      
       const response = await axios.post(
         "http://localhost:3000/api/auth/login",
-        formData
+        formData,
+        { withCredentials: true }   // add this
       );
+
       console.log(response.data.user.role);
       alert(response.data.message);
       if(response.data.user.role=="user"){navigate("/music");}
