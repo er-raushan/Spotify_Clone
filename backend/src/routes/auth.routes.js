@@ -10,7 +10,7 @@ router.post("/login",authController.loginUser);
 router.post("/logout",authController.logoutUser);
 
 // Catch all undefined routes and HTTP methods
-router.use(pageNotFound);
+// router.use(pageNotFound);
 
 
 export default router;

@@ -42,12 +42,12 @@ export async function createMusic(req, res) {
 
     return res.status(201).json({
       message: "Music created successfull",
-      music: {
-        id: music._id,
-        uri: music.uri,
-        title: music.title,
-        artist: music.artist,
-      },
+      music: music
+        // id: music._id,
+        // uri: music.uri,
+        // title: music.title,
+        // artist: music.artist,
+      ,
     });
 
 
